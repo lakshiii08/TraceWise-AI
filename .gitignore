@@ -1,0 +1,45 @@
+# Datasets - keep locally, do not push
+backend/datasets/*
+!backend/datasets/.gitkeep
+
+# Extracted image datasets
+*.zip
+*.7z
+
+# Python environments
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Model files
+*.pkl
+*.joblib
+*.h5
+*.keras
+*.pt
+*.pth
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE/system files
+.vscode/
+.DS_Store
+Thumbs.db
+.virtual_documents/
+Untitled.ipynb
+# Dataset files - never push raw datasets
+notebooks/images/
+backend/datasets/
+
+# Dataset archives
+*.zip
+*.7z
+
+# Temporary files
+.virtual_documents/
+.ipynb_checkpoints/
