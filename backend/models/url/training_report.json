@@ -1,0 +1,380 @@
+{
+  "task": "PhiUSIIL binary URL threat classification",
+  "dataset": {
+    "path": "D:\\Projects\\TraceWise-AI\\backend\\datasets\\url\\phiusiil",
+    "rows": 235370,
+    "class_counts": {
+      "legitimate": 134850,
+      "phishing": 100520
+    },
+    "group_column": "feature_fingerprint_sha256",
+    "features": [
+      "raw URL character n-grams",
+      "derived URL lexical features"
+    ]
+  },
+  "split": {
+    "strategy": "GroupShuffleSplit by feature fingerprint",
+    "random_state": 42,
+    "train_rows": 188296,
+    "test_rows": 47074,
+    "group_overlap": 0,
+    "train_positive_rate": 0.42710413391681185,
+    "test_positive_rate": 0.4269448102986787
+  },
+  "tuning": {
+    "cv": "2-fold GroupKFold on a group-preserving 30% tuning subset of training data",
+    "scoring": "average_precision",
+    "best_params": {
+      "classifier": "LinearSVC(C=0.25, random_state=42)",
+      "classifier__C": "0.25"
+    },
+    "best_cv_average_precision": 0.9991034811084497,
+    "candidates": [
+      {
+        "params": {
+          "classifier": "LogisticRegression(max_iter=1200, solver='liblinear')",
+          "classifier__C": "0.25"
+        },
+        "average_precision": 0.9983113289673249
+      },
+      {
+        "params": {
+          "classifier": "LogisticRegression(max_iter=1200, solver='liblinear')",
+          "classifier__C": "1.0"
+        },
+        "average_precision": 0.9988866530073068
+      },
+      {
+        "params": {
+          "classifier": "LinearSVC(C=0.25, random_state=42)",
+          "classifier__C": "0.25"
+        },
+        "average_precision": 0.9991034811084497
+      },
+      {
+        "params": {
+          "classifier": "LinearSVC(C=0.25, random_state=42)",
+          "classifier__C": "1.0"
+        },
+        "average_precision": 0.9990897584183671
+      }
+    ]
+  },
+  "held_out": {
+    "n": 47074,
+    "labels": [
+      0,
+      1
+    ],
+    "accuracy": 0.9980031439860645,
+    "balanced_accuracy": 0.997661458851627,
+    "precision_macro": 0.9982637606206133,
+    "recall_macro": 0.997661458851627,
+    "f1_macro": 0.9979583590541894,
+    "classification_report": {
+      "0": {
+        "precision": 0.9965275212412265,
+        "recall": 1.0,
+        "f1-score": 0.9982607408503867,
+        "support": 26976.0
+      },
+      "1": {
+        "precision": 1.0,
+        "recall": 0.9953229177032541,
+        "f1-score": 0.9976559772579922,
+        "support": 20098.0
+      },
+      "accuracy": 0.9980031439860645,
+      "macro avg": {
+        "precision": 0.9982637606206133,
+        "recall": 0.997661458851627,
+        "f1-score": 0.9979583590541894,
+        "support": 47074.0
+      },
+      "weighted avg": {
+        "precision": 0.9980100780261572,
+        "recall": 0.9980031439860645,
+        "f1-score": 0.9980025401731563,
+        "support": 47074.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        26976,
+        0
+      ],
+      [
+        94,
+        20004
+      ]
+    ],
+    "average_precision": 0.9993048434029826,
+    "roc_auc": 0.9991243474147495
+  },
+  "dummy_prior_baseline": {
+    "n": 47074,
+    "labels": [
+      0,
+      1
+    ],
+    "accuracy": 0.5730551897013213,
+    "balanced_accuracy": 0.5,
+    "precision_macro": 0.28652759485066065,
+    "recall_macro": 0.5,
+    "f1_macro": 0.36429439567859556,
+    "classification_report": {
+      "0": {
+        "precision": 0.5730551897013213,
+        "recall": 1.0,
+        "f1-score": 0.7285887913571911,
+        "support": 26976.0
+      },
+      "1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 20098.0
+      },
+      "accuracy": 0.5730551897013213,
+      "macro avg": {
+        "precision": 0.28652759485066065,
+        "recall": 0.5,
+        "f1-score": 0.36429439567859556,
+        "support": 47074.0
+      },
+      "weighted avg": {
+        "precision": 0.32839225044361736,
+        "recall": 0.5730551897013213,
+        "f1-score": 0.4175215880454516,
+        "support": 47074.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        26976,
+        0
+      ],
+      [
+        20098,
+        0
+      ]
+    ]
+  },
+  "explainability": {
+    "most_phishing_associated": [
+      [
+        "path_length",
+        1.3521746801634094
+      ],
+      [
+        ".top",
+        1.190338586994819
+      ],
+      [
+        "365",
+        1.1314034608569272
+      ],
+      [
+        "top",
+        0.9463319990666069
+      ],
+      [
+        "s://s",
+        0.9447555931056829
+      ],
+      [
+        ".to",
+        0.9197004120909712
+      ],
+      [
+        "://s",
+        0.9104782118260332
+      ],
+      [
+        "//s",
+        0.908857971439926
+      ],
+      [
+        "s://a",
+        0.9061381923622297
+      ],
+      [
+        "s://c",
+        0.8928129978733311
+      ],
+      [
+        "://a",
+        0.8708310399975985
+      ],
+      [
+        "//a",
+        0.8698419032268979
+      ],
+      [
+        "epl.c",
+        0.8567677467286977
+      ],
+      [
+        "://c",
+        0.8413561523068482
+      ],
+      [
+        "//c",
+        0.840881596580084
+      ],
+      [
+        "repl.",
+        0.8335397076516687
+      ],
+      [
+        "epl.",
+        0.8331576885636585
+      ],
+      [
+        "s://m",
+        0.8173349674296256
+      ],
+      [
+        "pl.",
+        0.790793914876488
+      ],
+      [
+        "pl.c",
+        0.7829524225270863
+      ],
+      [
+        "s://e",
+        0.7802859042634223
+      ],
+      [
+        "jp.",
+        0.7799617864030814
+      ],
+      [
+        "://m",
+        0.779754434469338
+      ],
+      [
+        "//m",
+        0.7793052334789979
+      ],
+      [
+        ".repl",
+        0.7757136387095394
+      ]
+    ],
+    "most_legitimate_associated": [
+      [
+        "s://w",
+        -2.9462758126171025
+      ],
+      [
+        "/www.",
+        -2.5140792332147535
+      ],
+      [
+        "www.",
+        -2.5073254407127874
+      ],
+      [
+        "ww.",
+        -2.4905488633471955
+      ],
+      [
+        "//www",
+        -2.4291573054287894
+      ],
+      [
+        "/www",
+        -2.4284492316816153
+      ],
+      [
+        "www",
+        -2.421931541365353
+      ],
+      [
+        "//ww",
+        -2.4117280506417
+      ],
+      [
+        "://ww",
+        -2.4117280506417
+      ],
+      [
+        "/ww",
+        -2.4108533337405054
+      ],
+      [
+        "uses_https",
+        -2.331897332366509
+      ],
+      [
+        "://w",
+        -2.2298405780239543
+      ],
+      [
+        "//w",
+        -2.2294003200877848
+      ],
+      [
+        "hyphen_count",
+        -0.6725435890365328
+      ],
+      [
+        "www.t",
+        -0.4740459767084014
+      ],
+      [
+        "ww.t",
+        -0.47403251459501644
+      ],
+      [
+        "w.t",
+        -0.47379845208510535
+      ],
+      [
+        "201",
+        -0.46944281773319796
+      ],
+      [
+        "www.p",
+        -0.4463934343579048
+      ],
+      [
+        "ww.p",
+        -0.44636423589439694
+      ],
+      [
+        "w.p",
+        -0.44430880129775935
+      ],
+      [
+        "subdomain_count_approx",
+        -0.4432702030986257
+      ],
+      [
+        "w.top",
+        -0.44000171784906894
+      ],
+      [
+        "www.c",
+        -0.43449679956921816
+      ],
+      [
+        "ww.c",
+        -0.43439189421759167
+      ]
+    ],
+    "note": "Linear association in this fitted corpus; not causal evidence."
+  },
+  "runtime_seconds": 688.98,
+  "versions": {
+    "python": "3.14.6",
+    "scikit_learn": "1.9.0"
+  },
+  "limitations": [
+    "PhiUSIIL is one source; this score does not establish cross-source transfer.",
+    "The label represents source dataset labels, not a calibrated operational risk probability."
+  ]
+}

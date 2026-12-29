@@ -1,6 +1,7 @@
 # Datasets - keep locally, do not push
 backend/datasets/*
 !backend/datasets/.gitkeep
+!backend/datasets/dataset_manifest.json
 
 # Extracted image datasets
 *.zip
@@ -34,7 +35,6 @@ Thumbs.db
 Untitled.ipynb
 # Dataset files - never push raw datasets
 notebooks/images/
-backend/datasets/
 
 # Dataset archives
 *.zip

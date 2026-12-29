@@ -1,0 +1,583 @@
+{
+  "task": "ScamShield plus verified UCI SMS text-only binary detection",
+  "dataset": {
+    "scamshield_rows": 85680,
+    "sms_rows": 5574,
+    "deduplicated_normalized_rows": 85607,
+    "class_counts_after_deduplication": {
+      "0": 54594,
+      "1": 31013
+    },
+    "predictors": [
+      "message text only"
+    ],
+    "excluded_from_predictors": [
+      "id",
+      "language",
+      "source_dataset",
+      "split_group",
+      "annotation heads",
+      "metadata"
+    ]
+  },
+  "split": {
+    "strategy": "three-way group holdout; connected ScamShield split_group and normalized-text components stay together; SMS overlap component is training-only",
+    "random_state": 42,
+    "train_rows": 83988,
+    "validation_rows": 854,
+    "test_rows": 765,
+    "train_positive_rate": 0.3638410221352632,
+    "validation_positive_rate": 0.18501170960187355,
+    "test_positive_rate": 0.18823529411764706,
+    "group_overlap": 0,
+    "forced_train_groups": 1,
+    "source_split_rows": {
+      "train": 69237,
+      "test": 8186,
+      "validation": 8179,
+      "supplemental_train_only": 5
+    },
+    "final_fit_rows": 84842
+  },
+  "tuning": {
+    "selection": "independent group-disjoint validation partition",
+    "scoring": "average_precision",
+    "best_params": {
+      "classifier": "LogisticRegression",
+      "C": "0.5"
+    },
+    "best_validation_average_precision": 1.0000000000000002,
+    "candidates": [
+      {
+        "classifier": "LogisticRegression",
+        "C": 0.5,
+        "validation_average_precision": 1.0000000000000002
+      },
+      {
+        "classifier": "LogisticRegression",
+        "C": 2.0,
+        "validation_average_precision": 1.0000000000000002
+      },
+      {
+        "classifier": "LinearSVC",
+        "C": 0.5,
+        "validation_average_precision": 1.0000000000000002
+      },
+      {
+        "classifier": "LinearSVC",
+        "C": 2.0,
+        "validation_average_precision": 1.0000000000000002
+      }
+    ]
+  },
+  "held_out": {
+    "n": 765,
+    "labels": [
+      0,
+      1
+    ],
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0,
+    "f1_macro": 1.0,
+    "classification_report": {
+      "0": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 621.0
+      },
+      "1": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 144.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 765.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 765.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        621,
+        0
+      ],
+      [
+        0,
+        144
+      ]
+    ],
+    "average_precision": 0.9999999999999998,
+    "roc_auc": 1.0
+  },
+  "dummy_prior_baseline": {
+    "n": 765,
+    "labels": [
+      0,
+      1
+    ],
+    "accuracy": 0.8117647058823529,
+    "balanced_accuracy": 0.5,
+    "precision_macro": 0.40588235294117647,
+    "recall_macro": 0.5,
+    "f1_macro": 0.44805194805194803,
+    "classification_report": {
+      "0": {
+        "precision": 0.8117647058823529,
+        "recall": 1.0,
+        "f1-score": 0.8961038961038961,
+        "support": 621.0
+      },
+      "1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 144.0
+      },
+      "accuracy": 0.8117647058823529,
+      "macro avg": {
+        "precision": 0.40588235294117647,
+        "recall": 0.5,
+        "f1-score": 0.44805194805194803,
+        "support": 765.0
+      },
+      "weighted avg": {
+        "precision": 0.658961937716263,
+        "recall": 0.8117647058823529,
+        "f1-score": 0.7274255156608097,
+        "support": 765.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        621,
+        0
+      ],
+      [
+        144,
+        0
+      ]
+    ]
+  },
+  "metadata_slices": {
+    "language": {
+      "Hindi": {
+        "n": 363,
+        "labels": [
+          0,
+          1
+        ],
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "classification_report": {
+          "0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 291.0
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 72.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 363.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 363.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            291,
+            0
+          ],
+          [
+            0,
+            72
+          ]
+        ]
+      },
+      "Hinglish": {
+        "n": 402,
+        "labels": [
+          0,
+          1
+        ],
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "classification_report": {
+          "0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 330.0
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 72.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 402.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 402.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            330,
+            0
+          ],
+          [
+            0,
+            72
+          ]
+        ]
+      }
+    },
+    "source_dataset": {
+      "Synthetic_Tier_C": {
+        "n": 765,
+        "labels": [
+          0,
+          1
+        ],
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "classification_report": {
+          "0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 621.0
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 144.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 765.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 765.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            621,
+            0
+          ],
+          [
+            0,
+            144
+          ]
+        ]
+      }
+    }
+  },
+  "explainability": {
+    "scam_associated_terms": [
+      [
+        "rs",
+        4.48773955686484
+      ],
+      [
+        "get",
+        3.757101586481095
+      ],
+      [
+        "be",
+        3.71261555196254
+      ],
+      [
+        "call",
+        3.283997915315567
+      ],
+      [
+        "xxx",
+        3.2088627661914706
+      ],
+      [
+        "xx",
+        3.1815931750919297
+      ],
+      [
+        "http",
+        3.080179964841975
+      ],
+      [
+        "offer",
+        2.75344184293059
+      ],
+      [
+        "x",
+        2.752420580546491
+      ],
+      [
+        "your",
+        2.7254376009765906
+      ],
+      [
+        "er ",
+        2.72007044762168
+      ],
+      [
+        "on",
+        2.717423992262018
+      ],
+      [
+        "off",
+        2.713619881095613
+      ],
+      [
+        "sms",
+        2.6907597856697727
+      ],
+      [
+        " ht",
+        2.6554355035485058
+      ],
+      [
+        " htt",
+        2.635665502049962
+      ],
+      [
+        " http",
+        2.6273936772013045
+      ],
+      [
+        "xx ",
+        2.593900496581957
+      ],
+      [
+        "free",
+        2.531885759666834
+      ],
+      [
+        "htt",
+        2.5092750205452172
+      ],
+      [
+        "ttp",
+        2.4896041624728067
+      ],
+      [
+        "http",
+        2.4868212149501634
+      ],
+      [
+        " rs",
+        2.486512871455745
+      ],
+      [
+        "www",
+        2.4861604363698677
+      ],
+      [
+        "rs ",
+        2.4383859019578877
+      ],
+      [
+        "text",
+        2.417707793119674
+      ],
+      [
+        "to",
+        2.407020763093649
+      ],
+      [
+        "on ",
+        2.3962825210317216
+      ],
+      [
+        "al ",
+        2.3898799681039127
+      ],
+      [
+        " xx",
+        2.368536393706018
+      ]
+    ],
+    "benign_associated_terms": [
+      [
+        "i",
+        -6.863784396751304
+      ],
+      [
+        "u",
+        -3.7430978235113845
+      ],
+      [
+        "...",
+        -3.3085570225233236
+      ],
+      [
+        "haha",
+        -2.7134782682410483
+      ],
+      [
+        "lol",
+        -2.642726162092409
+      ],
+      [
+        "ok",
+        -2.5316100296657855
+      ],
+      [
+        "my",
+        -2.4167131852882147
+      ],
+      [
+        ".. ",
+        -2.391961115860728
+      ],
+      [
+        "me",
+        -2.3346876852012035
+      ],
+      [
+        "so",
+        -2.0732288213956616
+      ],
+      [
+        "got",
+        -2.0058055846833156
+      ],
+      [
+        "can",
+        -1.9894820936286626
+      ],
+      [
+        "then",
+        -1.9093687340836265
+      ],
+      [
+        "hey",
+        -1.8415715427930095
+      ],
+      [
+        "ll",
+        -1.7515078578325165
+      ],
+      [
+        "later",
+        -1.6971569786495035
+      ],
+      [
+        "pls",
+        -1.6803457555905297
+      ],
+      [
+        "hah",
+        -1.6739449353658775
+      ],
+      [
+        "haha",
+        -1.6407120562811859
+      ],
+      [
+        "come",
+        -1.579962464567253
+      ],
+      [
+        "going",
+        -1.5568017002081636
+      ],
+      [
+        "<#>",
+        -1.52737428059631
+      ],
+      [
+        "oh",
+        -1.5068471934159833
+      ],
+      [
+        "yeah",
+        -1.5046256763853791
+      ],
+      [
+        "eh",
+        -1.502636072925972
+      ],
+      [
+        "it",
+        -1.5018920559619668
+      ],
+      [
+        "call me",
+        -1.495702195020668
+      ],
+      [
+        ". i",
+        -1.4747158803799925
+      ],
+      [
+        "d",
+        -1.4610339137487582
+      ],
+      [
+        "le",
+        -1.4540289760207858
+      ]
+    ],
+    "note": "Correlational token weights from this fitted model, not causal explanations."
+  },
+  "runtime_seconds": 143.55,
+  "versions": {
+    "python": "3.14.6",
+    "scikit_learn": "1.9.0"
+  },
+  "limitations": [
+    "ScamShield split_group groups are source/template groups; the largest real source is kept in training.",
+    "Text labels and source annotations may not represent deployment prevalence.",
+    "Matched cross-source messages were grouped and exact normalized duplicates retained once."
+  ]
+}

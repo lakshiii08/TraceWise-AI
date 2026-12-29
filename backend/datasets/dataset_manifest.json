@@ -1,0 +1,245 @@
+{
+  "manifest_version": "1.0",
+  "generated_at": "2026-12-28",
+  "audit_scope": "Read-only validation of existing datasets. No model training was performed. Raw files were not modified; sms_spam_collection_verified.csv is a new derivative.",
+  "datasets": [
+    {
+      "dataset_name": "PhiUSIIL Cleaned",
+      "category": "url",
+      "source": "https://huggingface.co/datasets/it4lia/PhiUSIIL_cleaned",
+      "download_date": null,
+      "local_path": "backend/datasets/url/phiusiil",
+      "format": "Hugging Face save_to_disk dataset (Arrow)",
+      "record_count": 235370,
+      "splits": {"train": 235370},
+      "class_labels": {"legitimate": 134850, "phishing": 100520},
+      "label_column": "label_str (label_int: 1=legitimate, 0=phishing)",
+      "license": "CC BY 4.0 (source dataset card)",
+      "collection_status": "verified_local; one timestamp column is entirely missing",
+      "sha256": {
+        "backend/datasets/url/phiusiil/train/data-00000-of-00001.arrow": "77cc696a3054fb07b9b99ad5664e8d638d90fff89821dce76b013ec1f077ec02"
+      },
+      "quality_findings": {
+        "missing_cells": 235370,
+        "missing_column": "timestamp",
+        "exact_duplicate_rows": 0,
+        "repeated_feature_fingerprint_rows": 809,
+        "conflicting_feature_fingerprint_label_groups": 0
+      }
+    },
+    {
+      "dataset_name": "PhreshPhish streaming sample",
+      "category": "url",
+      "source": "https://huggingface.co/datasets/phreshphish/phreshphish",
+      "download_date": null,
+      "local_path": "backend/datasets/url/phreshphish_sample.csv",
+      "format": "CSV (HTML omitted from the 2,000-row sample)",
+      "record_count": 2000,
+      "splits": {"source_split": "train; first 2,000 streamed rows"},
+      "class_labels": {"benign": 1172, "phish": 828},
+      "label_column": "label",
+      "license": "CC BY 4.0; source card says anti-phishing research use",
+      "collection_status": "partial_sample_verified; full train/test HTML not downloaded",
+      "sha256": {
+        "backend/datasets/url/phreshphish_sample.csv": "0a8260c20247e4aa0b86674b36e55daab3ad8a3bed2d2b7a8067409d055cac49"
+      },
+      "quality_findings": {
+        "exact_duplicate_rows": 0,
+        "missing_values_by_column": {"target": 1172, "lang": 46},
+        "full_published_rows": 666315,
+        "published_full_payload_estimate": "about 145 GB train plus 48 GB test, per the dataset card"
+      }
+    },
+    {
+      "dataset_name": "ISCX-URL-2016",
+      "category": "url",
+      "source": "https://www.unb.ca/cic/datasets/url-2016.html; local file originally collected from a GitHub mirror referenced by the notebook",
+      "download_date": null,
+      "local_path": "backend/datasets/url/iscx_url_2016.csv",
+      "format": "CSV",
+      "record_count": 36707,
+      "column_count": 80,
+      "class_labels": {"Defacement": 7930, "benign": 7781, "phishing": 7586, "malware": 6712, "spam": 6698},
+      "label_column": "URL_Type_obf_Type",
+      "license": "UNB/CIC page and FAQ require citation; no SPDX license identifier verified on the dataset page",
+      "collection_status": "verified_local_shape_labels_and_readability; mirror not matched to fresh official download",
+      "sha256": {
+        "backend/datasets/url/iscx_url_2016.csv": "39bd96b0c4738daf7be9db7fb9561512afa5599ab34484aa5b7e70c1c55034c5"
+      },
+      "quality_findings": {
+        "missing_feature_cells": 19183,
+        "infinite_numeric_values": 10,
+        "duplicate_rows": 9754,
+        "duplicate_percentage": 26.57,
+        "conflicting_identical_feature_groups": 0
+      }
+    },
+    {
+      "dataset_name": "ScamShield multilingual scam and smishing corpus",
+      "category": "text",
+      "source": "https://huggingface.co/datasets/hindavipatil/scamshield-dataset",
+      "download_date": null,
+      "local_path": "backend/datasets/text/scamshield",
+      "format": "Hugging Face save_to_disk dataset (Arrow)",
+      "record_count": 85680,
+      "splits": {"train": 69286, "validation": 8192, "test": 8202},
+      "class_labels": {"benign_is_scam_0": 54598, "scam_is_scam_1": 31082},
+      "label_column": "is_scam",
+      "license": "MIT declared by source dataset card; inherited source licenses require separate review",
+      "collection_status": "verified_local_all_splits_readable",
+      "sha256": {
+        "backend/datasets/text/scamshield/train/data-00000-of-00001.arrow": "99b197bc69820c9fac1b5ee8b39c71924428b12d683078dafac00b679a061981",
+        "backend/datasets/text/scamshield/validation/data-00000-of-00001.arrow": "acb70a3c4fb653bac177dd9b1c2f40ce30d286833b80f6c2e56eac6be8d97793",
+        "backend/datasets/text/scamshield/test/data-00000-of-00001.arrow": "477fd5472b4d607fbfcb942f553bad5a11b956c64cb2e08a0ee754e0be82f039"
+      },
+      "quality_findings": {
+        "missing_cells": 0,
+        "duplicate_ids": 0,
+        "exact_duplicate_texts_within_or_across_splits": 0,
+        "split_groups_crossing_splits": 6
+      }
+    },
+    {
+      "dataset_name": "UCI SMS Spam Collection raw corpus",
+      "category": "text",
+      "source": "https://archive.ics.uci.edu/dataset/228/sms%2Bspam%2Bcollection",
+      "download_date": null,
+      "local_path": "backend/datasets/text/sms_spam_raw/SMSSpamCollection",
+      "format": "Tab-separated UTF-8 text",
+      "record_count": 5574,
+      "class_labels": {"ham": 4827, "spam": 747},
+      "label_column": "first tab-separated field",
+      "license": "CC BY 4.0 (UCI dataset page)",
+      "collection_status": "verified_local_raw_file",
+      "sha256": {
+        "backend/datasets/text/sms_spam_raw/SMSSpamCollection": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d"
+      },
+      "quality_findings": {"duplicate_message_texts": 403, "conflicting_duplicate_message_labels": 0}
+    },
+    {
+      "dataset_name": "UCI SMS Spam Collection legacy CSV conversion",
+      "category": "text",
+      "source": "Derived locally from the UCI raw corpus by the existing notebook; see raw corpus entry",
+      "download_date": null,
+      "local_path": "backend/datasets/text/sms_spam_collection.csv",
+      "format": "CSV",
+      "record_count": 5572,
+      "class_labels": {"ham": 4825, "spam": 747},
+      "label_column": "label",
+      "license": "Derived from UCI CC BY 4.0 source; preserve UCI attribution",
+      "collection_status": "readable_but_incomplete_conversion; preserved unchanged",
+      "sha256": {
+        "backend/datasets/text/sms_spam_collection.csv": "3f013d43b8f5e143d1c6c4501c022761ec2b8e1f317b689be0475bad399be665"
+      },
+      "quality_findings": {"dropped_raw_records": 2, "reason": "default CSV quote handling misparsed quotes in tab-delimited message text"}
+    },
+    {
+      "dataset_name": "UCI SMS Spam Collection verified CSV derivative",
+      "category": "text",
+      "source": "Derived without row filtering from backend/datasets/text/sms_spam_raw/SMSSpamCollection",
+      "download_date": "2026-12-28",
+      "local_path": "backend/datasets/text/sms_spam_collection_verified.csv",
+      "format": "CSV",
+      "record_count": 5574,
+      "class_labels": {"ham": 4827, "spam": 747},
+      "label_column": "label",
+      "license": "Derived from UCI CC BY 4.0 source; preserve UCI attribution",
+      "collection_status": "new_verified_derivative; source raw file unchanged",
+      "sha256": {
+        "backend/datasets/text/sms_spam_collection_verified.csv": "ec218ffbb1dae2f3a4fca95e92cfe2cd38960c3219759a978f795636355784d8"
+      },
+      "quality_findings": {"missing_cells": 0, "duplicate_message_texts": 403, "conflicting_duplicate_message_labels": 0}
+    },
+    {
+      "dataset_name": "Zenodo Websites V2 screenshots and bundled URL tables",
+      "category": "images_and_url_features",
+      "source": "https://zenodo.org/records/23477065 (record ID referenced by the existing collection notebook)",
+      "download_date": null,
+      "local_path": "notebooks/images/Phishing dataset V2.0.zip; extracted images at notebooks/images/zenodo_v2/",
+      "format": "ZIP containing PNG screenshots and two semicolon-delimited CSV feature tables",
+      "image_count": 21311,
+      "class_labels": {"legitimate": 12241, "phishing": 9070},
+      "license": "Not independently verified during this audit; confirm record rights before reuse or redistribution",
+      "collection_status": "complete_archive_crc_verified; extracted_images_readable; duplicate images present; separate backend copy is corrupt",
+      "sha256": {
+        "notebooks/images/Phishing dataset V2.0.zip": "4564dccf6e0af060faee0e6de2a1628bdc27f298abd5ae9d7de0eabbfcda48f9",
+        "backend/datasets/images/Phishing dataset V2.0.zip": "f8d9edfa4000e4ce6095a4b6fc9b17976cc2cf6fed2210e7b30aa68c3fbec1f3"
+      },
+      "integrity": {
+        "complete_archive_bytes": 4476190126,
+        "complete_archive_crc_check": "passed",
+        "corrupt_backend_archive_bytes": 1575863732,
+        "corrupt_backend_archive_reason": "invalid ZIP central directory",
+        "image_format": "PNG",
+        "dimensions": {"1920x1080": 21311},
+        "unreadable_images": 0,
+        "sha256_duplicate_groups": 609,
+        "extra_duplicate_files": 7377,
+        "directory_or_filename_exposes_label": true
+      }
+    },
+    {
+      "dataset_name": "Zenodo Websites V2 DNS feature table",
+      "category": "url",
+      "source": "Bundled in Zenodo record 23477065 archive",
+      "download_date": null,
+      "local_path": "notebooks/images/zenodo_v2/Phishing dataset/url/dns_feature_94k.csv",
+      "format": "Semicolon-delimited CSV",
+      "record_count": 94209,
+      "class_labels": {"phishing": 49650, "legitimate": 44559},
+      "label_column": "label",
+      "license": "Not independently verified; see parent Zenodo record",
+      "collection_status": "readable; included in CRC-verified parent archive",
+      "sha256": {"notebooks/images/zenodo_v2/Phishing dataset/url/dns_feature_94k.csv": "95a8645178355a22d62bb1577f2190add4999911db6283b31f32df1d6f4c090e"},
+      "quality_findings": {"column_count": 7, "missing_cells": 171055, "duplicate_urls": 0, "exact_url_overlap_with_phiusiil": 4106, "conflicting_labels_in_overlap": 0}
+    },
+    {
+      "dataset_name": "Zenodo Websites V2 merged URL feature table",
+      "category": "url",
+      "source": "Bundled in Zenodo record 23477065 archive",
+      "download_date": null,
+      "local_path": "notebooks/images/zenodo_v2/Phishing dataset/url/merged_features_final.csv",
+      "format": "Semicolon-delimited CSV",
+      "record_count": 60000,
+      "class_labels": {"phishing": 31641, "legitimate": 28359},
+      "label_column": "label",
+      "license": "Not independently verified; see parent Zenodo record",
+      "collection_status": "readable; all 60,000 URL strings overlap the larger bundled table without label conflict",
+      "sha256": {"notebooks/images/zenodo_v2/Phishing dataset/url/merged_features_final.csv": "83bca273fd7f3a778d3c83f0cba2085998231c258081c37253f9f2f56adf06ac"},
+      "quality_findings": {"column_count": 20, "missing_cells": 10, "duplicate_urls": 0, "exact_url_overlap_with_phiusiil": 2606, "conflicting_labels_in_overlap": 0}
+    }
+  ],
+  "recommended_not_downloaded": [
+    {
+      "dataset_name": "Phishing Websites (UCI ID 327)",
+      "source": "https://archive.ics.uci.edu/dataset/327/phishing%2Bwebsites",
+      "records": 11055,
+      "labels": {"legitimate": 6157, "phishing": 4898},
+      "format": "ARFF; 30 features plus target",
+      "license": "CC BY 4.0",
+      "approx_download_size": "987.5 KB",
+      "reason": "Small, useful classic feature benchmark; older and does not include raw pages/screenshots."
+    },
+    {
+      "dataset_name": "Fishing for Smishing / IMC 2025 artifact",
+      "source": "https://github.com/reportsmishing/Smishing-Dataset-IMC25",
+      "paper": "https://doi.org/10.1145/3730567.3764431",
+      "records": 33869,
+      "labels": "Multiple scam categories including spam; confirm exact CSV fields/count on download",
+      "format": "CSV (repository artifact is 9.02 MB)",
+      "license": "CC BY 4.0",
+      "approx_download_size": "9.02 MB",
+      "reason": "Adds contemporary public-report smishing examples and richer scam categories; includes source and language bias."
+    },
+    {
+      "dataset_name": "Phishing Website Dataset (Zenodo 8041387)",
+      "source": "https://zenodo.org/records/8041387",
+      "records": 10395,
+      "labels": {"legitimate": 5244, "phishing": 5151},
+      "format": "ZIP archives, CSV, screenshots, text, CSS, and HTML",
+      "license": "CC BY 4.0",
+      "approx_download_size": "38.5 GB",
+      "reason": "Adds page content and brand context; large and potentially overlapping with the existing screenshot corpus."
+    }
+  ]
+}

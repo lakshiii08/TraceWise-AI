@@ -1,0 +1,188 @@
+{
+  "task": "Zenodo Websites V2 screenshot phishing classification",
+  "dataset": {
+    "class_counts_on_disk": {
+      "legitimate": 12241,
+      "phishing": 9070
+    },
+    "hash_scanned_rows": 21311,
+    "file_read_errors": 0,
+    "file_read_error_examples": [],
+    "cross_class_identical_groups_excluded": 18,
+    "ambiguous_rows_excluded": 580,
+    "rows_used": 20731,
+    "exact_hash_group_count": 13916,
+    "extra_duplicate_copies": 6815,
+    "image_root": "D:\\Projects\\TraceWise-AI\\notebooks\\images\\zenodo_v2",
+    "input_size_wh": [
+      64,
+      36
+    ],
+    "normalization": "RGB values scaled to [-1, 1] after aspect-preserving center crop",
+    "filenames_and_paths_used_as_predictors": false
+  },
+  "split": {
+    "strategy": "three-way GroupShuffleSplit by SHA-256; conflicting cross-class byte-identical groups excluded",
+    "random_state": 42,
+    "train_rows": 974,
+    "training_pool_rows": 13510,
+    "training_rows_capped": true,
+    "validation_pool_rows": 3079,
+    "validation_rows_sampled": true,
+    "test_pool_rows": 4142,
+    "test_rows_sampled": true,
+    "validation_rows": 756,
+    "test_rows": 755,
+    "train_groups": 670,
+    "validation_groups": 509,
+    "test_groups": 505,
+    "group_overlap": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "train_phishing_rate": 0.42505133470225875,
+    "validation_phishing_rate": 0.42857142857142855,
+    "test_phishing_rate": 0.423841059602649
+  },
+  "model": {
+    "architecture": "three-block convolutional neural network",
+    "channels": [
+      8,
+      16,
+      32
+    ],
+    "dropout": 0.25,
+    "input_size_wh": [
+      64,
+      36
+    ],
+    "epochs_requested": 1,
+    "epochs_completed": 1,
+    "batch_size": 64,
+    "max_train_rows": 1000,
+    "max_validation_rows": 750,
+    "max_test_rows": 750,
+    "device": "cpu",
+    "history": [
+      {
+        "epoch": 1.0,
+        "train_loss": 0.7090562235648138,
+        "validation_loss": 0.775237987596522,
+        "validation_average_precision": 0.40496359634779877
+      }
+    ]
+  },
+  "held_out": {
+    "n": 755,
+    "labels": [
+      0,
+      1
+    ],
+    "accuracy": 0.5761589403973509,
+    "balanced_accuracy": 0.6061602011494253,
+    "precision_macro": 0.6192946058091287,
+    "recall_macro": 0.6061602011494253,
+    "f1_macro": 0.571467086685681,
+    "classification_report": {
+      "0": {
+        "precision": 0.7385892116182573,
+        "recall": 0.4091954022988506,
+        "f1-score": 0.5266272189349113,
+        "support": 435.0
+      },
+      "1": {
+        "precision": 0.5,
+        "recall": 0.803125,
+        "f1-score": 0.6163069544364509,
+        "support": 320.0
+      },
+      "accuracy": 0.5761589403973509,
+      "macro avg": {
+        "precision": 0.6192946058091287,
+        "recall": 0.6061602011494253,
+        "f1-score": 0.571467086685681,
+        "support": 755.0
+      },
+      "weighted avg": {
+        "precision": 0.6374653073562144,
+        "recall": 0.5761589403973509,
+        "f1-score": 0.5646371730547691,
+        "support": 755.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        178,
+        257
+      ],
+      [
+        63,
+        257
+      ]
+    ],
+    "average_precision": 0.7348138552938992,
+    "roc_auc": 0.7679525862068965
+  },
+  "test_loss": 0.666666205039877,
+  "dummy_prior_baseline": {
+    "n": 755,
+    "labels": [
+      0,
+      1
+    ],
+    "accuracy": 0.5761589403973509,
+    "balanced_accuracy": 0.5,
+    "precision_macro": 0.28807947019867547,
+    "recall_macro": 0.5,
+    "f1_macro": 0.36554621848739494,
+    "classification_report": {
+      "0": {
+        "precision": 0.5761589403973509,
+        "recall": 1.0,
+        "f1-score": 0.7310924369747899,
+        "support": 435.0
+      },
+      "1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 320.0
+      },
+      "accuracy": 0.5761589403973509,
+      "macro avg": {
+        "precision": 0.28807947019867547,
+        "recall": 0.5,
+        "f1-score": 0.36554621848739494,
+        "support": 755.0
+      },
+      "weighted avg": {
+        "precision": 0.3319591245997982,
+        "recall": 0.5761589403973509,
+        "f1-score": 0.421225443819912,
+        "support": 755.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        435,
+        0
+      ],
+      [
+        320,
+        0
+      ]
+    ]
+  },
+  "runtime_seconds": 459.0,
+  "versions": {
+    "python": "3.14.6",
+    "scikit_learn": "1.9.0",
+    "torch": "2.16.0+cpu"
+  },
+  "limitations": [
+    "The CNN was trained on one screenshot source; external-site generalization is unverified.",
+    "Exact file duplicates are group-disjoint; visually similar or same-site screenshots can still cross splits.",
+    "No transfer learning was attempted because this local run is CPU-only."
+  ]
+}
